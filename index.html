@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инспектор сайта ОО — Приказ № 831</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ===== ПЕРЕМЕННЫЕ ТЕМЫ ===== */
+        :root {
+            --bg-primary: #FAFAF9;
+            --bg-secondary: #F0EFED;
+            --bg-card: #FFFFFF;
+            --text-primary: #1C1917;
+            --text-secondary: #57534E;
+            --text-muted: #A8A29E;
+            --border: #E7E5E4;
+            --border-light: #F5F5F4;
+            --accent: #0D9488;
+            --accent-hover: #0F766E;
+            --accent-soft: #CCFBF1;
+            --accent-muted: #99F6E4;
+            --success: #16A34A;
+            --success-bg: #F0FDF4;
+            --success-border: #BBF7D0;
+            --warning: #D97706;
+            --warning-bg: #FFFBEB;
+            --warning-border: #FDE68A;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --danger-border: #FECACA;
+            --shadow-sm: 0 1px 2px rgba(28,25,23,0.04);
+            --shadow: 0 1px 3px rgba(28,25,23,0.06), 0 1px 2px rgba(28,25,23,0.04);
+            --shadow-md: 0 4px 6px -1px rgba(28,25,23,0.06), 0 2px 4px -2px rgba(28,25,23,0.04);
+            --shadow-lg: 0 10px 25px -5px rgba(28,25,23,0.08), 0 8px 10px -6px rgba(28,25,23,0.04);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --gradient-header: linear-gradient(135deg, #042F2E 0%, #0F766E 40%, #14B8A6 100%);
+            --gradient-btn: linear-gradient(135deg, #0D9488, #14B8A6);
+            --gradient-btn-hover: linear-gradient(135deg, #0F766E, #0D9488);
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="dark"] {
+            --bg-primary: #0C0A09;
+            --bg-secondary: #1C1917;
+            --bg-card: #1C1917;
+            --text-primary: #FAFAF9;
+            --text-secondary: #D6D3D1;
+            --text-muted: #78716C;
+            --border: #292524;
+            --border-light: #1C1917;
+            --accent: #2DD4BF;
+            --accent-hover: #5EEAD4;
+            --accent-soft: #042F2E;
+            --accent-muted: #134E4A;
+            --success: #4ADE80;
+            --success-bg: #052E16;
+            --success-border: #166534;
+            --warning: #FBBF24;
+            --warning-bg: #451A03;
+            --warning-border: #92400E;
+            --danger: #F87171;
+            --danger-bg: #450A0A;
+            --danger-border: #991B1B;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.4);
+            --gradient-header: linear-gradient(135deg, #020617 0%, #042F2E 40%, #134E4A 100%);
+            --gradient-btn: linear-gradient(135deg, #0F766E, #14B8A6);
+            --gradient-btn-hover: linear-gradient(135deg, #14B8A6, #2DD4BF);
+        }
+
+        /* ===== БАЗОВЫЕ СТИЛИ ===== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background var(--transition), color var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* ===== ФОНОВАЯ ДЕКОРАЦИЯ ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -300px;
+            left: -200px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* ===== ШАПКА ===== */
+        header {
+            background: var(--gradient-header);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #FFFFFF;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .logo-sub {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.7;
+            letter-spacing: 0.3px;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-header {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: var(--radius-xs);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(8px);
+        }
+        .btn-header:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateY(-1px);
+        }
+        .btn-header:active {
+            transform: translateY(0);
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== СЕКЦИЯ ВВОДА ===== */
+        .input-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 28px;
+            transition: all var(--transition);
+        }
+        .input-section:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .input-label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+        .input-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        .input-row {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+        .url-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: all var(--transition);
+            outline: none;
+        }
+        .url-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .url-input::placeholder {
+            color: var(--text-muted);
+        }
+        .url-input.error {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px var(--danger-bg);
+        }
+        .btn-check {
+            background: var(--gradient-btn);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(13,148,136,0.3);
+        }
+        .btn-check:hover {
+            background: var(--gradient-btn-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(13,148,136,0.35);
+        }
+        .btn-check:active {
+            transform: translateY(0);
+        }
+        .btn-check:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .input-error-msg {
+            font-size: 13px;
+            color: var(--danger);
+            margin-top: 8px;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+        .input-error-msg.visible {
+            display: flex;
+        }
+
+        /* ===== СПИННЕР ЗАГРУЗКИ ===== */
+        .loading-section {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 28px;
+        }
+        .loading-section.active {
+            display: block;
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .loading-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ===== СЕКЦИЯ РЕЗУЛЬТАТОВ ===== */
+        .results-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .results-section.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Карточка общего статуса */
+        .status-card {
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border: 1px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        .status-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        .status-card.compliant {
+            background: var(--success-bg);
+            border-color: var(--success-border);
+        }
+        .status-card.compliant::before {
+            background: linear-gradient(90deg, var(--success), #22C55E);
+        }
+        .status-card.partial {
+            background: var(--warning-bg);
+            border-color: var(--warning-border);
+        }
+        .status-card.partial::before {
+            background: linear-gradient(90deg, var(--warning), #F59E0B);
+        }
+        .status-card.non-compliant {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+        }
+        .status-card.non-compliant::before {
+            background: linear-gradient(90deg, var(--danger), #EF4444);
+        }
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .status-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .status-card.compliant .status-icon {
+            background: var(--success);
+            color: #FFFFFF;
+        }
+        .status-card.partial .status-icon {
+            background: var(--warning);
+            color: #FFFFFF;
+        }
+        .status-card.non-compliant .status-icon {
+            background: var(--danger);
+            color: #FFFFFF;
+        }
+        .status-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .status-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .status-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-meta-item i {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        /* Заголовок блока */
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+        .section-title i {
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        /* Карточки подразделов */
+        .subsections-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .sub-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all var(--transition);
+            user-select: none;
+        }
+        .sub-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-muted);
+            transform: translateY(-1px);
+        }
+        .sub-card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .sub-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-xs);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .sub-icon.found {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+        .sub-icon.partial {
+            background: var(--warning-bg);
+            color: var(--warning);
+            border: 1px solid var(--warning-border);
+        }
+        .sub-icon.not-found {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+        .sub-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .sub-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+        .sub-badge {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .sub-badge.found {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+        .sub-badge.partial {
+            background: var(--warning-bg);
+            color: var(--warning);
+            border: 1px solid var(--warning-border);
+        }
+        .sub-badge.not-found {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+        .sub-chevron {
+            color: var(--text-muted);
+            font-size: 12px;
+            transition: transform var(--transition);
+            flex-shrink: 0;
+        }
+        .sub-card.expanded .sub-chevron {
+            transform: rotate(180deg);
+        }
+        .sub-details {
+            display: none;
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid var(--border-light);
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .sub-card.expanded .sub-details {
+            display: block;
+        }
+        .detail-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .detail-label {
+            color: var(--text-muted);
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+        .detail-value {
+            word-break: break-all;
+        }
+        .detail-link {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .detail-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Дополнительные подразделы */
+        .optional-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Рекомендации */
+        .recommendations-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .rec-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .rec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding: 10px 14px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xs);
+            transition: background var(--transition);
+        }
+        .rec-item:hover {
+            background: var(--accent-soft);
+        }
+        .rec-item i {
+            color: var(--accent);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* Кнопки действий */
+        .actions-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        .btn-action {
+            padding: 12px 22px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        .btn-action:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-action.primary {
+            background: var(--gradient-btn);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 2px 8px rgba(13,148,136,0.25);
+        }
+        .btn-action.primary:hover {
+            background: var(--gradient-btn-hover);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        /* ===== ИСТОРИЯ ПРОВЕРОК ===== */
+        .history-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .history-filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+        }
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .filter-btn.active {
+            background: var(--accent);
+            color: #FFFFFF;
+            border-color: var(--accent);
+        }
+        .history-table-wrap {
+            overflow-x: auto;
+        }
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .history-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+        .history-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+        .history-table tr {
+            transition: background var(--transition);
+        }
+        .history-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+        .history-url {
+            color: var(--accent);
+            font-weight: 500;
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: block;
+        }
+        .history-count {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .history-status-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .history-status-dot.compliant { color: var(--success); }
+        .history-status-dot.partial { color: var(--warning); }
+        .history-status-dot.non-compliant { color: var(--danger); }
+        .history-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .history-empty i {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+            opacity: 0.4;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== TOAST-УВЕДОМЛЕНИЯ ===== */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            box-shadow: var(--shadow-lg);
+            font-size: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+            animation: toastIn 0.35s ease forwards;
+            max-width: 380px;
+        }
+        .toast.removing {
+            animation: toastOut 0.3s ease forwards;
+        }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.success i { color: var(--success); }
+        .toast.warning { border-left: 4px solid var(--warning); }
+        .toast.warning i { color: var(--warning); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.error i { color: var(--danger); }
+        .toast.info { border-left: 4px solid var(--accent); }
+        .toast.info i { color: var(--accent); }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(40px); }
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 640px) {
+            .header-inner {
+                padding: 12px 16px;
+            }
+            .logo-text { font-size: 15px; }
+            .logo-sub { display: none; }
+            .btn-header span { display: none; }
+            .btn-header { padding: 8px 10px; }
+            main { padding: 20px 16px 40px; }
+            .input-section { padding: 20px; }
+            .input-row { flex-direction: column; }
+            .btn-check { justify-content: center; }
+            .status-card { padding: 20px; }
+            .status-title { font-size: 17px; }
+            .status-meta { flex-direction: column; gap: 8px; }
+            .sub-card { padding: 14px 16px; }
+            .sub-badge { font-size: 11px; padding: 2px 8px; }
+            .optional-label { display: none; }
+            .history-section { padding: 20px; }
+            .history-table th, .history-table td { padding: 10px 12px; }
+            .history-url { max-width: 140px; }
+            .actions-row { flex-direction: column; }
+            .btn-action { justify-content: center; }
+        }
+        @media (min-width: 641px) and (max-width: 900px) {
+            .history-url { max-width: 180px; }
+        }
+
+        /* ===== УМЕНЬШЕНИЕ ДВИЖЕНИЯ ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===== ФОКУС ДЛЯ КЛАВИАТУРЫ ===== */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка приложения -->
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="#" onclick="return false">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div>
+                    <div class="logo-text">Инспектор сайта ОО</div>
+                    <div class="logo-sub">Проверка соответствия Приказу № 831</div>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button class="btn-header" id="btn-theme" type="button" aria-label="Переключить тему">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Тёмная тема</span>
+                </button>
+                <button class="btn-header" id="btn-clear" type="button" aria-label="Очистить историю">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Очистить</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Секция ввода URL -->
+        <section class="input-section" aria-label="Ввод URL для проверки">
+            <label class="input-label" for="url-input">Адрес сайта образовательной организации</label>
+            <p class="input-hint">Введите полный URL, включая протокол (например, https://school.example.ru)</p>
+            <div class="input-row">
+                <input
+                    type="url"
+                    id="url-input"
+                    class="url-input"
+                    placeholder="https://school.ru"
+                    autocomplete="url"
+                    spellcheck="false"
+                >
+                <button class="btn-check" id="btn-check" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Проверить
+                </button>
+            </div>
+            <div class="input-error-msg" id="input-error" role="alert">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="input-error-text"></span>
+            </div>
+        </section>
+
+        <!-- Секция загрузки (скрыта по умолчанию) -->
+        <section class="loading-section" id="loading-section" aria-label="Идёт проверка" aria-live="polite">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loading-text">Анализируем сайт...</div>
+            <div class="loading-sub" id="loading-sub">Попытка загрузки через прокси-сервер</div>
+        </section>
+
+        <!-- Секция результатов (скрыта по умолчанию) -->
+        <section class="results-section" id="results-section" aria-label="Результаты проверки">
+            <!-- Карточка общего статуса — заполняется динамически -->
+            <div id="status-card-container"></div>
+
+            <!-- Подразделы -->
+            <div id="subsections-title-container"></div>
+            <div class="subsections-grid" id="subsections-grid" role="list"></div>
+
+            <!-- Рекомендации -->
+            <div id="recommendations-container"></div>
+
+            <!-- Кнопки действий -->
+            <div class="actions-row" id="actions-container"></div>
+        </section>
+
+        <!-- История проверок -->
+        <section class="history-section" aria-label="История проверок">
+            <h2 class="section-title">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                История проверок
+            </h2>
+            <div class="history-filters" id="history-filters" role="tablist"></div>
+            <div class="history-table-wrap">
+                <table class="history-table" id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Сайт</th>
+                            <th>Подразделы</th>
+                            <th>Статус</th>
+                            <th>Слабовидящие</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody"></tbody>
+                </table>
+            </div>
+            <div class="history-empty" id="history-empty">
+                <i class="fa-regular fa-folder-open"></i>
+                Проверок пока не было
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        ОбрНадзор.Тех — Инспектор сайта ОО v1.0
+    </footer>
+
+    <!-- Контейнер для toast-уведомлений -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script>
+    /*
+     * Инспектор сайта ОО — Проверка соответствия Приказу № 831
+     *
+     * ОСОБЕННОСТИ РЕАЛИЗАЦИИ:
+     * 1. Поиск подразделов осуществляется по тексту ссылок и заголовков
+     * 2. Список обязательных подразделов соответствует Приказу № 831 (ред. 09.08.2021)
+     * 3. Данные сохраняются в localStorage для ведения истории
+     * 4. Загрузка сайтов через fallback-систему прокси-серверов (без iframe)
+     * 5. Нечёткий поиск с ранжированием по точности совпадения
+     *
+     * ИСПОЛЬЗОВАНИЕ НЕЙРОСЕТИ:
+     * - Базовая структура HTML и CSS — сгенерирована нейросетью и доработана
+     * - Функция поиска по DOM — взята за основу из ответа нейросети
+     * - Логика генерации отчёта — написана самостоятельно
+     * - Список подразделов — сверен с официальным текстом Приказа
+     */
+
+    /* ===== КОНФИГУРАЦИЯ: СПИСОК ПОДРАЗДЕЛОВ (Приказ № 831) ===== */
+    var SUBSECTIONS = [
+        {
+            id: 1,
+            name: 'Основные сведения',
+            required: true,
+            keywords: [
+                'основные сведения',
+                'основная информация об организации',
+                'общие сведения',
+                'сведения об организации',
+                'о школе',
+                'об организации'
+            ]
+        },
+        {
+            id: 2,
+            name: 'Структура и органы управления образовательной организацией',
+            required: true,
+            keywords: [
+                'структура и органы управления образовательной организацией',
+                'структура и органы управления',
+                'органы управления',
+                'структура управления',
+                'структура организации'
+            ]
+        },
+        {
+            id: 3,
+            name: 'Документы',
+            required: true,
+            keywords: [
+                'документы',
+                'нормативные документы',
+                'локальные акты',
+                'правовые документы',
+                'нормативно-правовые документы'
+            ]
+        },
+        {
+            id: 4,
+            name: 'Образование',
+            required: true,
+            keywords: [
+                'образование',
+                'образовательная деятельность',
+                'образовательные программы',
+                'уровни образования',
+                'реализуемые программы'
+            ]
+        },
+        {
+            id: 5,
+            name: 'Руководство. Педагогический (научно-педагогический) состав',
+            required: true,
+            keywords: [
+                'руководство. педагогический',
+                'руководство педагогический',
+                'педагогический состав',
+                'педагогический коллектив',
+                'педагогический научно-педагогический состав',
+                'руководство и педагогический',
+                'педагоги',
+                'педагогический совет'
+            ]
+        },
+        {
+            id: 6,
+            name: 'Материально-техническое обеспечение и оснащенность образовательного процесса',
+            required: true,
+            keywords: [
+                'материально-техническое обеспечение и оснащенность',
+                'материально-техническое обеспечение',
+                'материально-техническое',
+                'оснащенность образовательного процесса',
+                'мто',
+                'материальная база'
+            ]
+        },
+        {
+            id: 7,
+            name: 'Платные образовательные услуги',
+            required: true,
+            keywords: [
+                'платные образовательные услуги',
+                'платные услуги',
+                'дополнительные платные услуги',
+                'платное образование'
+            ]
+        },
+        {
+            id: 8,
+            name: 'Финансово-хозяйственная деятельность',
+            required: true,
+            keywords: [
+                'финансово-хозяйственная деятельность',
+                'финансово-хозяйственная',
+                'финансовая деятельность',
+                'хозяйственная деятельность',
+                'финансовые сведения'
+            ]
+        },
+        {
+            id: 9,
+            name: 'Вакантные места для приема (перевода) обучающихся',
+            required: true,
+            keywords: [
+                'вакантные места для приема',
+                'вакантные места',
+                'вакансии',
+                'прием обучающихся',
+                'перевод обучающихся',
+                'набор обучающихся',
+                'свободные места'
+            ]
+        },
+        {
+            id: 10,
+            name: 'Доступная среда',
+            required: true,
+            keywords: [
+                'доступная среда',
+                'инклюзив',
+                'инвалиды',
+                'овз',
+                'ограниченные возможности здоровья',
+                'доступность'
+            ]
+        },
+        {
+            id: 11,
+            name: 'Международное сотрудничество',
+            required: true,
+            keywords: [
+                'международное сотрудничество',
+                'международная деятельность',
+                'международные связи',
+                'международное партнерство'
+            ]
+        },
+        {
+            id: 12,
+            name: 'Организация питания в образовательной организации',
+            required: false,
+            condition: 'Только для школ',
+            keywords: [
+                'организация питания',
+                'питание в образовательной',
+                'питание обучающихся',
+                'школьное питание',
+                'горячее питание'
+            ]
+        },
+        {
+            id: 13,
+            name: 'Образовательные стандарты и требования',
+            required: false,
+            condition: 'При наличии ФГОС',
+            keywords: [
+                'образовательные стандарты',
+                'образовательные стандарты и требования',
+                'фгос',
+                'федеральные государственные стандарты',
+                'стандарты образования'
+            ]
+        },
+        {
+            id: 14,
+            name: 'Стипендии и меры поддержки обучающихся',
+            required: false,
+            condition: 'При наличии стипендий',
+            keywords: [
+                'стипендии',
+                'стипендии и меры поддержки',
+                'меры поддержки обучающихся',
+                'материальная поддержка',
+                'материальная помощь'
+            ]
+        }
+    ];
+
+    /* ===== КОНФИГУРАЦИЯ: ПРОКСИ-СЕРВЕРЫ ===== */
+    var PROXIES = [
+        {
+            name: 'AllOrigins',
+            buildUrl: function(url) {
+                return 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
+            },
+            parseResponse: function(response) {
+                return response.json().then(function(data) { return data.contents; });
+            }
+        },
+        {
+            name: 'CorsProxy',
+            buildUrl: function(url) {
+                return 'https://corsproxy.io/?' + encodeURIComponent(url);
+            },
+            parseResponse: function(response) {
+                return response.text();
+            }
+        },
+        {
+            name: 'CodeTabs',
+            buildUrl: function(url) {
+                return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url);
+            },
+            parseResponse: function(response) {
+                return response.text();
+            }
+        }
+    ];
+
+    /* ===== КОНФИГУРАЦИЯ: КЛЮЧЕВЫЕ СЛОВА ДЛЯ ВЕРСИИ ДЛЯ СЛАБОВИДЯЩИХ ===== */
+    var VISUAL_IMPAIRED_KEYWORDS = [
+        'версия для слабовидящих',
+        'для слабовидящих',
+        'слабовидящим',
+        'версия для слабовидяших',
+        'визуальная настройка',
+        'увеличенный шрифт',
+        'size font',
+        'visually impaired',
+        'special version',
+        'доступная версия'
+    ];
+
+    /* ===== УТИЛИТЫ ===== */
+
+    /**
+     * Нормализация текста для сравнения:
+     * нижний регистр, удаление лишних пробелов и спецсимволов
+     */
+    function normalizeText(text) {
+        if (!text) return '';
+        return text.toLowerCase()
+            .replace(/[\s\u00A0\u200B\u200C\u200D]+/g, ' ')
+            .replace(/[^\w\sа-яё\-\.]/g, '')
+            .trim();
+    }
+
+    /**
+     * Валидация URL — проверка корректности формата
+     * Возвращает объект { valid: boolean, error: string }
+     */
+    function validateUrl(url) {
+        if (!url || !url.trim()) {
+            return { valid: false, error: 'Введите адрес сайта' };
+        }
+        var trimmed = url.trim();
+        /* Автоматическое добавление протокола */
+        if (!/^https?:\/\//i.test(trimmed)) {
+            trimmed = 'https://' + trimmed;
+        }
+        try {
+            var parsed = new URL(trimmed);
+            if (!parsed.hostname || parsed.hostname.length < 2) {
+                return { valid: false, error: 'Некорректный адрес сайта' };
+            }
+            if (parsed.hostname.indexOf('.') === -1 && parsed.hostname !== 'localhost') {
+                return { valid: false, error: 'Адрес должен содержать доменное имя (например, school.ru)' };
+            }
+            return { valid: true, url: trimmed };
+        } catch (e) {
+            return { valid: false, error: 'Некорректный формат URL. Пример: https://school.ru' };
+        }
+    }
+
+    /**
+     * Разрешение относительного URL относительно базового
+     */
+    function resolveUrl(base, relative) {
+        try {
+            return new URL(relative, base).href;
+        } catch (e) {
+            return relative;
+        }
+    }
+
+    /**
+     * Получение текстового содержимого элемента
+     */
+    function getElementText(el) {
+        return (el.textContent || el.innerText || '').trim();
+    }
+
+    /**
+     * Нечёткий поиск: проверяет, содержит ли текст любое из ключевых слов
+     * Возвращает объект { status: 'found'|'partial'|'not-found', keyword: string }
+     *   'found' — найдено первое (полное) ключевое слово
+     *   'partial' — найдено любое другое ключевое слово
+     *   'not-found' — ничего не найдено
+     */
+    function fuzzyMatch(text, keywords) {
+        var normalized = normalizeText(text);
+        if (!normalized) return { status: 'not-found', keyword: '' };
+
+        /* Сначала ищем точное совпадение по первому (полному) ключевому слову */
+        var fullKeyword = normalizeText(keywords[0]);
+        if (fullKeyword && normalized.indexOf(fullKeyword) !== -1) {
+            return { status: 'found', keyword: keywords[0] };
+        }
+
+        /* Затем ищем частичное совпадение по остальным ключевым словам */
+        for (var i = 1; i < keywords.length; i++) {
+            var kw = normalizeText(keywords[i]);
+            if (kw && kw.length >= 3 && normalized.indexOf(kw) !== -1) {
+                return { status: 'partial', keyword: keywords[i] };
+            }
+        }
+
+        return { status: 'not-found', keyword: '' };
+    }
+
+    /**
+     * Форматирование даты и времени в локальном формате
+     */
+    function formatDateTime(isoString) {
+        var d = new Date(isoString);
+        var day = String(d.getDate()).padStart(2, '0');
+        var month = String(d.getMonth() + 1).padStart(2, '0');
+        var year = d.getFullYear();
+        var hours = String(d.getHours()).padStart(2, '0');
+        var minutes = String(d.getMinutes()).padStart(2, '0');
+        return day + '.' + month + '.' + year + ' ' + hours + ':' + minutes;
+    }
+
+    /* ===== ЗАГРУЗКА ЧЕРЕЗ ПРОКСИ С FALLBACK ===== */
+
+    /**
+     * Загружает HTML-содержимое сайта через цепочку прокси-серверов.
+     * При отказе одного прокси — автоматически пробует следующий.
+     * Возвращает { html: string, proxyName: string }
+     */
+    function fetchViaProxy(url) {
+        var errors = [];
+        var currentIndex = 0;
+
+        function tryNext() {
+            if (currentIndex >= PROXIES.length) {
+                /* Все прокси исчерпаны */
+                var errMsg = 'Не удалось загрузить сайт ни через один прокси-сервер.';
+                for (var i = 0; i < errors.length; i++) {
+                    errMsg += '\n' + errors[i];
+                }
+                return Promise.reject(new Error(errMsg));
+            }
+
+            var proxy = PROXIES[currentIndex];
+            var proxyUrl = proxy.buildUrl(url);
+
+            /* Обновляем текст загрузки для пользователя */
+            var loadingSub = document.getElementById('loading-sub');
+            if (loadingSub) {
+                loadingSub.textContent = 'Прокси: ' + proxy.name + '...';
+            }
+
+            /* Таймаут 12 секунд для каждого прокси */
+            var controller = new AbortController();
+            var timeoutId = setTimeout(function() { controller.abort(); }, 12000);
+
+            return fetch(proxyUrl, { signal: controller.signal })
+                .then(function(response) {
+                    clearTimeout(timeoutId);
+                    if (!response.ok) {
+                        throw new Error('HTTP ' + response.status);
+                    }
+                    return proxy.parseResponse(response);
+                })
+                .then(function(html) {
+                    if (!html || html.length < 200) {
+                        throw new Error('Получен пустой или слишком короткий ответ');
+                    }
+                    return { html: html, proxyName: proxy.name };
+                })
+                .catch(function(err) {
+                    clearTimeout(timeoutId);
+                    errors.push(proxy.name + ': ' + err.message);
+                    currentIndex++;
+                    return tryNext();
+                });
+        }
+
+        return tryNext();
+    }
+
+    /* ===== АНАЛИЗ HTML ===== */
+
+    /**
+     * Собирает все текстовые фрагменты для поиска:
+     * тексты ссылок, заголовков, aria-label, title
+     * Возвращает массив объектов { text: string, element: Element, href: string }
+     */
+    function collectSearchableTexts(doc, baseUrl) {
+        var items = [];
+
+        /* Ссылки — основной источник */
+        var links = doc.querySelectorAll('a');
+        for (var i = 0; i < links.length; i++) {
+            var a = links[i];
+            var text = getElementText(a);
+            var href = a.getAttribute('href') || '';
+            if (href) {
+                href = resolveUrl(baseUrl, href);
+            }
+            if (text) {
+                items.push({ text: text, element: a, href: href, source: 'link' });
+            }
+            /* Также проверяем атрибут title ссылки */
+            var title = a.getAttribute('title') || '';
+            if (title && title !== text) {
+                items.push({ text: title, element: a, href: href, source: 'link-title' });
+            }
+        }
+
+        /* Заголовки h1-h6 */
+        var headings = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+        for (var j = 0; j < headings.length; j++) {
+            var h = headings[j];
+            var hText = getElementText(h);
+            if (hText) {
+                /* Пытаемся найти ближайшую ссылку внутри заголовка */
+                var hLink = h.querySelector('a');
+                var hHref = hLink ? resolveUrl(baseUrl, hLink.getAttribute('href') || '') : '';
+                items.push({ text: hText, element: h, href: hHref, source: 'heading' });
+            }
+        }
+
+        /* Элементы с aria-label */
+        var ariaEls = doc.querySelectorAll('[aria-label]');
+        for (var k = 0; k < ariaEls.length; k++) {
+            var ariaEl = ariaEls[k];
+            var ariaText = ariaEl.getAttribute('aria-label') || '';
+            if (ariaText) {
+                var ariaLink = ariaEl.closest('a');
+                var ariaHref = ariaLink ? resolveUrl(baseUrl, ariaLink.getAttribute('href') || '') : '';
+                items.push({ text: ariaText, element: ariaEl, href: ariaHref, source: 'aria' });
+            }
+        }
+
+        return items;
+    }
+
+    /**
+     * Ищет основной раздел «Сведения об образовательной организации»
+     * Возвращает { found: boolean, match: object|null, inNav: boolean, onMainPage: boolean }
+     */
+    function findMainSection(doc, rawHtml, baseUrl) {
+        var texts = collectSearchableTexts(doc, baseUrl);
+        var sectionKeywords = [
+            'сведения об образовательной организации',
+            'сведения об образовательной',
+            'об образовательной организации'
+        ];
+
+        var bestMatch = null;
+        var onMainPage = false;
+        var inNav = false;
+
+        for (var i = 0; i < texts.length; i++) {
+            var item = texts[i];
+            for (var j = 0; j < sectionKeywords.length; j++) {
+                var kw = normalizeText(sectionKeywords[j]);
+                var nt = normalizeText(item.text);
+                if (nt.indexOf(kw) !== -1) {
+                    /* Проверяем, находится ли ссылка в навигации */
+                    var navAncestor = item.element.closest('nav, header, [role="navigation"], .menu, .nav, #menu, #nav');
+                    var isInNav = !!navAncestor;
+
+                    if (!bestMatch || j < bestMatch.keywordIndex) {
+                        bestMatch = {
+                            text: item.text,
+                            href: item.href,
+                            keyword: sectionKeywords[j],
+                            keywordIndex: j,
+                            source: item.source
+                        };
+                        inNav = isInNav;
+                        onMainPage = true;
+                    }
+                }
+            }
+        }
+
+        /* Также ищем по сыровому HTML (на случай проблем с парсером) */
+        if (!bestMatch) {
+            var rawLower = rawHtml.toLowerCase();
+            for (var r = 0; r < sectionKeywords.length; r++) {
+                if (rawLower.indexOf(sectionKeywords[r]) !== -1) {
+                    bestMatch = {
+                        text: sectionKeywords[r],
+                        href: '',
+                        keyword: sectionKeywords[r],
+                        keywordIndex: r,
+                        source: 'raw-html'
+                    };
+                    onMainPage = true;
+                    break;
+                }
+            }
+        }
+
+        return {
+            found: !!bestMatch,
+            match: bestMatch,
+            inNav: inNav,
+            onMainPage: onMainPage
+        };
+    }
+
+    /**
+     * Проверяет наличие каждого подраздела на странице
+     * Возвращает массив результатов для каждого подраздела
+     */
+    function checkSubsections(doc, rawHtml, baseUrl) {
+        var texts = collectSearchableTexts(doc, baseUrl);
+        var results = [];
+
+        for (var i = 0; i < SUBSECTIONS.length; i++) {
+            var sub = SUBSECTIONS[i];
+            var bestResult = { status: 'not-found', keyword: '', href: '', matchedText: '' };
+
+            /* Ищем по всем собранным текстовым фрагментам */
+            for (var j = 0; j < texts.length; j++) {
+                var item = texts[j];
+                var match = fuzzyMatch(item.text, sub.keywords);
+
+                if (match.status === 'found') {
+                    bestResult = {
+                        status: 'found',
+                        keyword: match.keyword,
+                        href: item.href,
+                        matchedText: item.text,
+                        source: item.source
+                    };
+                    break; /* Точное совпадение — сразу заканчиваем поиск */
+                }
+                if (match.status === 'partial' && bestResult.status !== 'found') {
+                    bestResult = {
+                        status: 'partial',
+                        keyword: match.keyword,
+                        href: item.href,
+                        matchedText: item.text,
+                        source: item.source
+                    };
+                }
+            }
+
+            /* Fallback: поиск по raw HTML, если ничего не найдено */
+            if (bestResult.status === 'not-found') {
+                var rawLower = rawHtml.toLowerCase();
+                for (var k = 0; k < sub.keywords.length; k++) {
+                    var kw = sub.keywords[k].toLowerCase();
+                    if (kw.length >= 4 && rawLower.indexOf(kw) !== -1) {
+                        if (k === 0) {
+                            bestResult = { status: 'found', keyword: sub.keywords[k], href: '', matchedText: '', source: 'raw-html' };
+                        } else if (bestResult.status !== 'found') {
+                            bestResult = { status: 'partial', keyword: sub.keywords[k], href: '', matchedText: '', source: 'raw-html' };
+                        }
+                        if (bestResult.status === 'found') break;
+                    }
+                }
+            }
+
+            /* Анализ содержимого: проверяем наличие дочерних ссылок на документы */
+            var docLinksCount = 0;
+            if (bestResult.href && bestResult.source === 'link') {
+                /* Ищем рядом расположенные ссылки на документы */
+                var parent = bestResult.href ? null : null;
+                /* Простой эвристический анализ: считаем ссылки на документы рядом */
+                var el = texts.find(function(t) { return t.href === bestResult.href; });
+                if (el && el.element && el.element.parentElement) {
+                    var siblings = el.element.parentElement.querySelectorAll('a[href*=".pdf"], a[href*=".doc"], a[href*=".docx"], a[href*=".xls"], a[href*=".xlsx"]');
+                    docLinksCount = siblings.length;
+                }
+            }
+
+            results.push({
+                id: sub.id,
+                name: sub.name,
+                required: sub.required,
+                condition: sub.condition || null,
+                status: bestResult.status,
+                keyword: bestResult.keyword,
+                href: bestResult.href,
+                matchedText: bestResult.matchedText,
+                source: bestResult.source,
+                docLinksCount: docLinksCount
+            });
+        }
+
+        return results;
+    }
+
+    /**
+     * Проверяет наличие версии для слабовидящих
+     * Ищет по текстам ссылок, кнопок, иконок и raw HTML
+     */
+    function findVisuallyImpairedVersion(doc, rawHtml, baseUrl) {
+        var texts = collectSearchableTexts(doc, baseUrl);
+
+        for (var i = 0; i < texts.length; i++) {
+            var item = texts[i];
+            var nt = normalizeText(item.text);
+            for (var j = 0; j < VISUAL_IMPAIRED_KEYWORDS.length; j++) {
+                if (nt.indexOf(normalizeText(VISUAL_IMPAIRED_KEYWORDS[j])) !== -1) {
+                    return { found: true, text: item.text, href: item.href };
+                }
+            }
+        }
+
+        /* Fallback: поиск по raw HTML */
+        var rawLower = rawHtml.toLowerCase();
+        for (var k = 0; k < VISUAL_IMPAIRED_KEYWORDS.length; k++) {
+            if (rawLower.indexOf(VISUAL_IMPAIRED_KEYWORDS[k].toLowerCase()) !== -1) {
+                return { found: true, text: VISUAL_IMPAIRED_KEYWORDS[k], href: '' };
+            }
+        }
+
+        /* Дополнительная проверка: поиск по классам и id, часто используемым для версии */
+        var specialSelectors = doc.querySelectorAll('[class*="blind"], [class*="visually"], [class*="accessible"], [id*="blind"], [id*="visually"], [class*="eye"], [class*="font-size"]');
+        if (specialSelectors.length > 0) {
+            return { found: true, text: 'Найден элемент с атрибутом, связанным с версией для слабовидящих', href: '' };
+        }
+
+        return { found: false, text: '', href: '' };
+    }
+
+    /* ===== ГЕНЕРАЦИЯ ОТЧЁТА ===== */
+
+    /**
+     * Формирует полный объект отчёта по результатам анализа
+     */
+    function buildReport(url, mainSection, subsectionResults, visuallyImpaired) {
+        /* Подсчёт найденных обязательных подразделов */
+        var requiredFound = 0;
+        var requiredPartial = 0;
+        var requiredTotal = 0;
+
+        for (var i = 0; i < subsectionResults.length; i++) {
+            if (subsectionResults[i].required) {
+                requiredTotal++;
+                if (subsectionResults[i].status === 'found') requiredFound++;
+                if (subsectionResults[i].status === 'partial') requiredPartial++;
+            }
+        }
+
+        /* Определение общего статуса */
+        var overallStatus;
+        if (mainSection.found && requiredFound === requiredTotal && visuallyImpaired.found) {
+            overallStatus = 'compliant';
+        } else if (mainSection.found && requiredFound >= Math.ceil(requiredTotal * 0.5)) {
+            overallStatus = 'partial';
+        } else {
+            overallStatus = 'non-compliant';
+        }
+
+        /* Генерация рекомендаций */
+        var recommendations = generateRecommendations(mainSection, subsectionResults, visuallyImpaired);
+
+        return {
+            url: url,
+            timestamp: new Date().toISOString(),
+            overallStatus: overallStatus,
+            foundCount: requiredFound + requiredPartial,
+            requiredCount: requiredTotal,
+            hasVisuallyImpaired: visuallyImpaired.found,
+            visuallyImpairedText: visuallyImpaired.text,
+            mainSectionFound: mainSection.found,
+            mainSectionInNav: mainSection.inNav,
+            mainSectionOnMain: mainSection.onMainPage,
+            subsections: subsectionResults,
+            recommendations: recommendations
+        };
+    }
+
+    /**
+     * Генерирует список рекомендаций на основе результатов проверки
+     */
+    function generateRecommendations(mainSection, subsectionResults, visuallyImpaired) {
+        var recs = [];
+
+        if (!mainSection.found) {
+            recs.push('Добавьте на сайт раздел «Сведения об образовательной организации» в соответствии с Приказом № 831');
+        } else {
+            if (!mainSection.inNav) {
+                recs.push('Разместите ссылку на раздел «Сведения об образовательной организации» в основном меню навигации сайта');
+            }
+            if (!mainSection.onMainPage) {
+                recs.push('Обеспечьте доступ к разделу «Сведения об образовательной организации» с главной страницы сайта');
+            }
+        }
+
+        for (var i = 0; i < subsectionResults.length; i++) {
+            var sub = subsectionResults[i];
+            if (sub.required) {
+                if (sub.status === 'not-found') {
+                    recs.push('Добавьте обязательный подраздел «' + sub.name + '» — он не найден на сайте');
+                } else if (sub.status === 'partial') {
+                    recs.push('Проверьте точность названия подраздела: найдено «' + sub.matchedText + '», ожидается «' + sub.name + '»');
+                }
+            }
+        }
+
+        if (!visuallyImpaired.found) {
+            recs.push('Добавьте ссылку на версию сайта для слабовидящих (требование доступности)');
+        }
+
+        if (recs.length === 0) {
+            recs.push('Сайт полностью соответствует требованиям Приказа № 831. Рекомендуем периодически проверять актуальность информации.');
+        }
+
+        return recs;
+    }
+
+    /* ===== РЕНДЕРИНГ РЕЗУЛЬТАТОВ ===== */
+
+    /**
+     * Отображает полный отчёт в интерфейсе
+     * Все элементы создаются через DOM API (без innerHTML для данных)
+     */
+    function renderResults(report) {
+        var container = document.getElementById('results-section');
+        /* Очищаем предыдущие результаты */
+        clearChildren(container);
+
+        /* === Карточка общего статуса === */
+        var statusCard = document.createElement('div');
+        statusCard.className = 'status-card ' + report.overallStatus;
+
+        var statusHeader = document.createElement('div');
+        statusHeader.className = 'status-header';
+
+        var statusIcon = document.createElement('div');
+        statusIcon.className = 'status-icon';
+        var statusIconI = document.createElement('i');
+        if (report.overallStatus === 'compliant') {
+            statusIconI.className = 'fa-solid fa-check';
+        } else if (report.overallStatus === 'partial') {
+            statusIconI.className = 'fa-solid fa-exclamation';
+        } else {
+            statusIconI.className = 'fa-solid fa-xmark';
+        }
+        statusIcon.appendChild(statusIconI);
+
+        var statusTitle = document.createElement('div');
+        statusTitle.className = 'status-title';
+        var statusText = '';
+        if (report.overallStatus === 'compliant') statusText = 'Соответствует требованиям';
+        else if (report.overallStatus === 'partial') statusText = 'Частично соответствует требованиям';
+        else statusText = 'Не соответствует требованиям';
+        statusTitle.textContent = statusText;
+
+        statusHeader.appendChild(statusIcon);
+        statusHeader.appendChild(statusTitle);
+        statusCard.appendChild(statusHeader);
+
+        /* Мета-информация */
+        var statusMeta = document.createElement('div');
+        statusMeta.className = 'status-meta';
+
+        /* URL */
+        var metaUrl = document.createElement('div');
+        metaUrl.className = 'status-meta-item';
+        var metaUrlI = document.createElement('i');
+        metaUrlI.className = 'fa-solid fa-link';
+        var metaUrlSpan = document.createElement('span');
+        metaUrlSpan.textContent = report.url;
+        metaUrl.appendChild(metaUrlI);
+        metaUrl.appendChild(metaUrlSpan);
+        statusMeta.appendChild(metaUrl);
+
+        /* Дата */
+        var metaDate = document.createElement('div');
+        metaDate.className = 'status-meta-item';
+        var metaDateI = document.createElement('i');
+        metaDateI.className = 'fa-regular fa-calendar';
+        var metaDateSpan = document.createElement('span');
+        metaDateSpan.textContent = formatDateTime(report.timestamp);
+        metaDate.appendChild(metaDateI);
+        metaDate.appendChild(metaDateSpan);
+        statusMeta.appendChild(metaDate);
+
+        /* Найдено подразделов */
+        var metaCount = document.createElement('div');
+        metaCount.className = 'status-meta-item';
+        var metaCountI = document.createElement('i');
+        metaCountI.className = 'fa-solid fa-list-check';
+        var metaCountSpan = document.createElement('span');
+        metaCountSpan.textContent = 'Найдено: ' + report.foundCount + ' из ' + report.requiredCount + ' обязательных';
+        metaCount.appendChild(metaCountI);
+        metaCount.appendChild(metaCountSpan);
+        statusMeta.appendChild(metaCount);
+
+        /* Версия для слабовидящих */
+        var metaVi = document.createElement('div');
+        metaVi.className = 'status-meta-item';
+        var metaViI = document.createElement('i');
+        if (report.hasVisuallyImpaired) {
+            metaViI.className = 'fa-solid fa-circle-check';
+            metaViI.style.color = 'var(--success)';
+        } else {
+            metaViI.className = 'fa-solid fa-circle-xmark';
+            metaViI.style.color = 'var(--danger)';
+        }
+        var metaViSpan = document.createElement('span');
+        metaViSpan.textContent = 'Версия для слабовидящих: ' + (report.hasVisuallyImpaired ? 'Есть' : 'Не найдена');
+        metaVi.appendChild(metaViI);
+        metaVi.appendChild(metaViSpan);
+        statusMeta.appendChild(metaVi);
+
+        /* Основной раздел */
+        var metaMain = document.createElement('div');
+        metaMain.className = 'status-meta-item';
+        var metaMainI = document.createElement('i');
+        if (report.mainSectionFound) {
+            metaMainI.className = 'fa-solid fa-circle-check';
+            metaMainI.style.color = 'var(--success)';
+        } else {
+            metaMainI.className = 'fa-solid fa-circle-xmark';
+            metaMainI.style.color = 'var(--danger)';
+        }
+        var metaMainSpan = document.createElement('span');
+        metaMainSpan.textContent = 'Раздел «Сведения об ОО»: ' + (report.mainSectionFound ? 'Найден' : 'Не найден');
+        metaMain.appendChild(metaMainI);
+        metaMain.appendChild(metaMainSpan);
+        statusMeta.appendChild(metaMain);
+
+        statusCard.appendChild(statusMeta);
+        container.appendChild(statusCard);
+
+        /* === Заголовок подразделов === */
+        var subTitle = document.createElement('h2');
+        subTitle.className = 'section-title';
+        var subTitleI = document.createElement('i');
+        subTitleI.className = 'fa-solid fa-clipboard-list';
+        subTitle.appendChild(subTitleI);
+        subTitle.appendChild(document.createTextNode(' Проверка подразделов'));
+        container.appendChild(subTitle);
+
+        /* === Карточки подразделов === */
+        var subGrid = document.createElement('div');
+        subGrid.className = 'subsections-grid';
+        subGrid.setAttribute('role', 'list');
+
+        for (var i = 0; i < report.subsections.length; i++) {
+            subGrid.appendChild(createSubsectionCard(report.subsections[i]));
+        }
+
+        container.appendChild(subGrid);
+
+        /* === Рекомендации === */
+        var recCard = document.createElement('div');
+        recCard.className = 'recommendations-card';
+
+        var recTitle = document.createElement('h2');
+        recTitle.className = 'section-title';
+        var recTitleI = document.createElement('i');
+        recTitleI.className = 'fa-solid fa-lightbulb';
+        recTitle.appendChild(recTitleI);
+        recTitle.appendChild(document.createTextNode(' Рекомендации'));
+        recCard.appendChild(recTitle);
+
+        var recList = document.createElement('ul');
+        recList.className = 'rec-list';
+
+        for (var r = 0; r < report.recommendations.length; r++) {
+            var recItem = document.createElement('li');
+            recItem.className = 'rec-item';
+            var recIcon = document.createElement('i');
+            recIcon.className = 'fa-solid fa-arrow-right';
+            var recText = document.createTextNode(report.recommendations[r]);
+            recItem.appendChild(recIcon);
+            recItem.appendChild(recText);
+            recList.appendChild(recItem);
+        }
+
+        recCard.appendChild(recList);
+        container.appendChild(recCard);
+
+        /* === Кнопки действий === */
+        var actionsRow = document.createElement('div');
+        actionsRow.className = 'actions-row';
+
+        var btnExport = document.createElement('button');
+        btnExport.className = 'btn-action primary';
+        btnExport.type = 'button';
+        var btnExportI = document.createElement('i');
+        btnExportI.className = 'fa-solid fa-file-export';
+        btnExport.appendChild(btnExportI);
+        btnExport.appendChild(document.createTextNode('Экспорт в JSON'));
+        btnExport.addEventListener('click', function() {
+            exportToJSON(report);
+        });
+        actionsRow.appendChild(btnExport);
+
+        var btnNew = document.createElement('button');
+        btnNew.className = 'btn-action';
+        btnNew.type = 'button';
+        var btnNewI = document.createElement('i');
+        btnNewI.className = 'fa-solid fa-rotate';
+        btnNew.appendChild(btnNewI);
+        btnNew.appendChild(document.createTextNode('Новая проверка'));
+        btnNew.addEventListener('click', function() {
+            var input = document.getElementById('url-input');
+            input.value = '';
+            input.focus();
+            container.classList.remove('visible');
+            setTimeout(function() {
+                container.style.display = 'none';
+            }, 500);
+        });
+        actionsRow.appendChild(btnNew);
+
+        container.appendChild(actionsRow);
+
+        /* Показываем секцию с анимацией */
+        container.style.display = 'block';
+        /* Небольшая задержка для срабатывания CSS-перехода */
+        requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+                container.classList.add('visible');
+            });
+        });
+    }
+
+    /**
+     * Создаёт карточку одного подраздела
+     */
+    function createSubsectionCard(sub) {
+        var card = document.createElement('div');
+        card.className = 'sub-card';
+        card.setAttribute('role', 'listitem');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', sub.name + ' — ' + getStatusLabel(sub.status));
+
+        /* Заголовок карточки */
+        var header = document.createElement('div');
+        header.className = 'sub-card-header';
+
+        /* Иконка статуса */
+        var icon = document.createElement('div');
+        icon.className = 'sub-icon ' + sub.status;
+        var iconI = document.createElement('i');
+        if (sub.status === 'found') iconI.className = 'fa-solid fa-check';
+        else if (sub.status === 'partial') iconI.className = 'fa-solid fa-exclamation';
+        else iconI.className = 'fa-solid fa-xmark';
+        icon.appendChild(iconI);
+
+        /* Информация */
+        var info = document.createElement('div');
+        info.className = 'sub-info';
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'sub-name';
+        nameSpan.textContent = sub.name;
+
+        /* Метка «Только для школ» и т.п. */
+        if (sub.condition) {
+            var optLabel = document.createElement('span');
+            optLabel.className = 'optional-label';
+            optLabel.textContent = sub.condition;
+            nameSpan.appendChild(optLabel);
+        }
+        info.appendChild(nameSpan);
+
+        /* Бейдж статуса */
+        var badge = document.createElement('span');
+        badge.className = 'sub-badge ' + sub.status;
+        badge.textContent = getStatusLabel(sub.status);
+
+        /* Стрелка раскрытия */
+        var chevron = document.createElement('i');
+        chevron.className = 'fa-solid fa-chevron-down sub-chevron';
+
+        header.appendChild(icon);
+        header.appendChild(info);
+        header.appendChild(badge);
+        header.appendChild(chevron);
+
+        /* Блок деталей */
+        var details = document.createElement('div');
+        details.className = 'sub-details';
+
+        if (sub.status === 'not-found') {
+            var notFoundRow = document.createElement('div');
+            notFoundRow.className = 'detail-row';
+            var notFoundLabel = document.createElement('span');
+            notFoundLabel.className = 'detail-label';
+            notFoundLabel.textContent = 'Комментарий:';
+            var notFoundValue = document.createElement('span');
+            notFoundValue.className = 'detail-value';
+            notFoundValue.textContent = 'Подраздел не найден на странице. Проверьте, возможно он расположен на внутренней странице раздела.';
+            notFoundRow.appendChild(notFoundLabel);
+            notFoundRow.appendChild(notFoundValue);
+            details.appendChild(notFoundRow);
+        } else {
+            /* Найденное ключевое слово */
+            if (sub.keyword) {
+                var kwRow = document.createElement('div');
+                kwRow.className = 'detail-row';
+                var kwLabel = document.createElement('span');
+                kwLabel.className = 'detail-label';
+                kwLabel.textContent = 'Совпадение:';
+                var kwValue = document.createElement('span');
+                kwValue.className = 'detail-value';
+                kwValue.textContent = '«' + sub.keyword + '»' + (sub.status === 'partial' ? ' (частичное совпадение)' : ' (точное совпадение)');
+                kwRow.appendChild(kwLabel);
+                kwRow.appendChild(kwValue);
+                details.appendChild(kwRow);
+            }
+
+            /* Найденный текст */
+            if (sub.matchedText) {
+                var mtRow = document.createElement('div');
+                mtRow.className = 'detail-row';
+                var mtLabel = document.createElement('span');
+                mtLabel.className = 'detail-label';
+                mtLabel.textContent = 'Найденный текст:';
+                var mtValue = document.createElement('span');
+                mtValue.className = 'detail-value';
+                mtValue.textContent = '«' + sub.matchedText + '»';
+                mtRow.appendChild(mtLabel);
+                mtRow.appendChild(mtValue);
+                details.appendChild(mtRow);
+            }
+
+            /* Источник */
+            if (sub.source) {
+                var srcRow = document.createElement('div');
+                srcRow.className = 'detail-row';
+                var srcLabel = document.createElement('span');
+                srcLabel.className = 'detail-label';
+                srcLabel.textContent = 'Источник:';
+                var srcValue = document.createElement('span');
+                srcValue.className = 'detail-value';
+                var sourceNames = {
+                    'link': 'Ссылка (<a>)',
+                    'link-title': 'Атрибут title ссылки',
+                    'heading': 'Заголовок (h1-h6)',
+                    'aria': 'aria-label',
+                    'raw-html': 'Исходный HTML (fallback)'
+                };
+                srcValue.textContent = sourceNames[sub.source] || sub.source;
+                srcRow.appendChild(srcLabel);
+                srcRow.appendChild(srcValue);
+                details.appendChild(srcRow);
+            }
+
+            /* Ссылка */
+            if (sub.href) {
+                var hrefRow = document.createElement('div');
+                hrefRow.className = 'detail-row';
+                var hrefLabel = document.createElement('span');
+                hrefLabel.className = 'detail-label';
+                hrefLabel.textContent = 'Ссылка:';
+                var hrefValue = document.createElement('span');
+                hrefValue.className = 'detail-value';
+                var hrefA = document.createElement('a');
+                hrefA.className = 'detail-link';
+                hrefA.href = sub.href;
+                hrefA.target = '_blank';
+                hrefA.rel = 'noopener noreferrer';
+                hrefA.textContent = sub.href.length > 80 ? sub.href.substring(0, 80) + '...' : sub.href;
+                hrefValue.appendChild(hrefA);
+                hrefRow.appendChild(hrefLabel);
+                hrefRow.appendChild(hrefValue);
+                details.appendChild(hrefRow);
+            }
+
+            /* Количество ссылок на документы рядом */
+            if (sub.docLinksCount > 0) {
+                var docRow = document.createElement('div');
+                docRow.className = 'detail-row';
+                var docLabel = document.createElement('span');
+                docLabel.className = 'detail-label';
+                docLabel.textContent = 'Документы:';
+                var docValue = document.createElement('span');
+                docValue.className = 'detail-value';
+                docValue.textContent = 'Найдено ' + sub.docLinksCount + ' ссылок на документы (.pdf, .doc, .xls) в окружении подраздела';
+                docRow.appendChild(docLabel);
+                docRow.appendChild(docValue);
+                details.appendChild(docRow);
+            }
+        }
+
+        card.appendChild(header);
+        card.appendChild(details);
+
+        /* Обработчик раскрытия/сворачивания */
+        function toggleCard() {
+            card.classList.toggle('expanded');
+        }
+        card.addEventListener('click', toggleCard);
+        card.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleCard();
+            }
+        });
+
+        return card;
+    }
+
+    /**
+     * Возвращает текстовую метку для статуса
+     */
+    function getStatusLabel(status) {
+        if (status === 'found') return 'Найден';
+        if (status === 'partial') return 'Частично';
+        return 'Не найден';
+    }
+
+    /**
+     * Удаляет все дочерние элементы узла
+     */
+    function clearChildren(node) {
+        while (node.firstChild) {
+            node.removeChild(node.firstChild);
+        }
+    }
+
+    /* ===== ХРАНЕНИЕ: ИСТОРИЯ В LOCALSTORAGE ===== */
+
+    var STORAGE_KEY = 'inspector_oo_history';
+
+    /**
+     * Сохраняет краткую запись о проверке в localStorage
+     */
+    function saveToHistory(report) {
+        var history = loadHistory();
+        var record = {
+            url: report.url,
+            timestamp: report.timestamp,
+            overallStatus: report.overallStatus,
+            foundCount: report.foundCount,
+            requiredCount: report.requiredCount,
+            hasVisuallyImpaired: report.hasVisuallyImpaired,
+            mainSectionFound: report.mainSectionFound,
+            fullReport: report
+        };
+        history.unshift(record);
+        /* Ограничиваем историю 50 записями */
+        if (history.length > 50) history = history.slice(0, 50);
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+        } catch (e) {
+            /* Если localStorage переполнен — удаляем старые записи */
+            history = history.slice(0, 20);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+            } catch (e2) {
+                /* Игнорируем, если совсем не получается */
+            }
+        }
+    }
+
+    /**
+     * Загружает историю из localStorage
+     */
+    function loadHistory() {
+        try {
+            var data = localStorage.getItem(STORAGE_KEY);
+            if (data) return JSON.parse(data);
+        } catch (e) { /* Игнорируем ошибки парсинга */ }
+        return [];
+    }
+
+    /**
+     * Очищает всю историю проверок
+     */
+    function clearHistory() {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory('all');
+        showToast('История проверок очищена', 'info');
+    }
+
+    /**
+     * Рендерит таблицу истории с фильтрацией по статусу
+     */
+    function renderHistory(filter) {
+        if (!filter) filter = 'all';
+        var history = loadHistory();
+        var filtered = history;
+        if (filter !== 'all') {
+            filtered = history.filter(function(r) { return r.overallStatus === filter; });
+        }
+
+        var tbody = document.getElementById('history-tbody');
+        var emptyEl = document.getElementById('history-empty');
+        var tableEl = document.getElementById('history-table');
+
+        clearChildren(tbody);
+
+        if (filtered.length === 0) {
+            emptyEl.style.display = 'block';
+            tableEl.style.display = 'none';
+            return;
+        }
+
+        emptyEl.style.display = 'none';
+        tableEl.style.display = 'table';
+
+        for (var i = 0; i < filtered.length; i++) {
+            var rec = filtered[i];
+            var tr = document.createElement('tr');
+
+            /* URL */
+            var tdUrl = document.createElement('td');
+            var urlSpan = document.createElement('span');
+            urlSpan.className = 'history-url';
+            urlSpan.textContent = rec.url;
+            urlSpan.title = rec.url;
+            tdUrl.appendChild(urlSpan);
+            tr.appendChild(tdUrl);
+
+            /* Количество подразделов */
+            var tdCount = document.createElement('td');
+            var countSpan = document.createElement('span');
+            countSpan.className = 'history-count';
+            countSpan.textContent = rec.foundCount + '/' + rec.requiredCount;
+            tdCount.appendChild(countSpan);
+            tr.appendChild(tdCount);
+
+            /* Статус */
+            var tdStatus = document.createElement('td');
+            var statusSpan = document.createElement('span');
+            statusSpan.className = 'history-status-dot ' + rec.overallStatus;
+            var statusIcon = document.createElement('i');
+            if (rec.overallStatus === 'compliant') statusIcon.className = 'fa-solid fa-circle-check';
+            else if (rec.overallStatus === 'partial') statusIcon.className = 'fa-solid fa-triangle-exclamation';
+            else statusIcon.className = 'fa-solid fa-circle-xmark';
+            var statusLabel = document.createTextNode(getStatusLabel(rec.overallStatus === 'compliant' ? 'found' : rec.overallStatus === 'partial' ? 'partial' : 'not-found'));
+            statusSpan.appendChild(statusIcon);
+            statusSpan.appendChild(statusLabel);
+            tdStatus.appendChild(statusSpan);
+            tr.appendChild(tdStatus);
+
+            /* Версия для слабовидящих */
+            var tdVi = document.createElement('td');
+            var viIcon = document.createElement('i');
+            if (rec.hasVisuallyImpaired) {
+                viIcon.className = 'fa-solid fa-circle-check';
+                viIcon.style.color = 'var(--success)';
+            } else {
+                viIcon.className = 'fa-solid fa-circle-xmark';
+                viIcon.style.color = 'var(--danger)';
+            }
+            tdVi.appendChild(viIcon);
+            tr.appendChild(tdVi);
+
+            /* Дата */
+            var tdDate = document.createElement('td');
+            tdDate.textContent = formatDateTime(rec.timestamp);
+            tdDate.style.whiteSpace = 'nowrap';
+            tr.appendChild(tdDate);
+
+            /* Клик по строке — показать отчёт (если он сохранён) */
+            if (rec.fullReport) {
+                (function(report) {
+                    tr.style.cursor = 'pointer';
+                    tr.addEventListener('click', function() {
+                        renderResults(report);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        showToast('Отчёт загружен из истории', 'info');
+                    });
+                })(rec.fullReport);
+            }
+
+            tbody.appendChild(tr);
+        }
+    }
+
+    /**
+     * Создаёт кнопки-фильтры для истории
+     */
+    function renderHistoryFilters() {
+        var container = document.getElementById('history-filters');
+        clearChildren(container);
+
+        var filters = [
+            { key: 'all', label: 'Все' },
+            { key: 'compliant', label: 'Соответствует' },
+            { key: 'partial', label: 'Частично' },
+            { key: 'non-compliant', label: 'Не соответствует' }
+        ];
+
+        for (var i = 0; i < filters.length; i++) {
+            (function(f) {
+                var btn = document.createElement('button');
+                btn.className = 'filter-btn' + (f.key === 'all' ? ' active' : '');
+                btn.type = 'button';
+                btn.textContent = f.label;
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-selected', f.key === 'all' ? 'true' : 'false');
+                btn.addEventListener('click', function() {
+                    /* Обновляем активный фильтр */
+                    var allBtns = container.querySelectorAll('.filter-btn');
+                    for (var j = 0; j < allBtns.length; j++) {
+                        allBtns[j].classList.remove('active');
+                        allBtns[j].setAttribute('aria-selected', 'false');
+                    }
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+                    renderHistory(f.key);
+                });
+                container.appendChild(btn);
+            })(filters[i]);
+        }
+    }
+
+    /* ===== ЭКСПОРТ ОТЧЁТА ===== */
+
+    /**
+     * Экспортирует отчёт в JSON-файл
+     */
+    function exportToJSON(report) {
+        /* Подготавливаем данные для экспорта (удаляем лишнее) */
+        var exportData = {
+            reportInfo: {
+                generator: 'Инспектор сайта ОО v1.0',
+                standard: 'Приказ Минпросвещения России от 09.08.2021 № 831',
+                checkedAt: report.timestamp,
+                url: report.url
+            },
+            summary: {
+                overallStatus: report.overallStatus,
+                statusLabel: report.overallStatus === 'compliant' ? 'Соответствует' : report.overallStatus === 'partial' ? 'Частично соответствует' : 'Не соответствует',
+                requiredSubsectionsFound: report.foundCount,
+                requiredSubsectionsTotal: report.requiredCount,
+                mainSectionFound: report.mainSectionFound,
+                mainSectionInNavigation: report.mainSectionInNav,
+                mainSectionOnMainPage: report.mainSectionOnMain,
+                visuallyImpairedVersionFound: report.hasVisuallyImpaired
+            },
+            subsections: [],
+            recommendations: report.recommendations
+        };
+
+        for (var i = 0; i < report.subsections.length; i++) {
+            var sub = report.subsections[i];
+            exportData.subsections.push({
+                id: sub.id,
+                name: sub.name,
+                required: sub.required,
+                condition: sub.condition || null,
+                status: sub.status,
+                statusLabel: getStatusLabel(sub.status),
+                matchedKeyword: sub.keyword || null,
+                matchedText: sub.matchedText || null,
+                foundLink: sub.href || null,
+                source: sub.source || null,
+                nearbyDocumentLinks: sub.docLinksCount || 0
+            });
+        }
+
+        var json = JSON.stringify(exportData, null, 2);
+        var blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        var safeName = report.url.replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_').substring(0, 50);
+        a.download = 'inspector_report_' + safeName + '_' + Date.now() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('Отчёт экспортирован в JSON', 'success');
+    }
+
+    /* ===== TOAST-УВЕДОМЛЕНИЯ ===== */
+
+    /**
+     * Показывает всплывающее уведомление
+     * type: 'success' | 'warning' | 'error' | 'info'
+     */
+    function showToast(message, type) {
+        var container = document.getElementById('toast-container');
+        var toast = document.createElement('div');
+        toast.className = 'toast ' + (type || 'info');
+
+        var icon = document.createElement('i');
+        if (type === 'success') icon.className = 'fa-solid fa-circle-check';
+        else if (type === 'warning') icon.className = 'fa-solid fa-triangle-exclamation';
+        else if (type === 'error') icon.className = 'fa-solid fa-circle-xmark';
+        else icon.className = 'fa-solid fa-circle-info';
+
+        var text = document.createElement('span');
+        text.textContent = message;
+
+        toast.appendChild(icon);
+        toast.appendChild(text);
+        container.appendChild(toast);
+
+        /* Автоматическое удаление через 4 секунды */
+        setTimeout(function() {
+            toast.classList.add('removing');
+            setTimeout(function() {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 300);
+        }, 4000);
+    }
+
+    /* ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ===== */
+
+    var THEME_KEY = 'inspector_oo_theme';
+
+    /**
+     * Переключает между светлой и тёмной темой
+     */
+    function toggleTheme() {
+        var html = document.documentElement;
+        var current = html.getAttribute('data-theme') || 'light';
+        var next = current === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+        updateThemeButton(next);
+    }
+
+    /**
+     * Обновляет текст и иконку кнопки темы
+     */
+    function updateThemeButton(theme) {
+        var btn = document.getElementById('btn-theme');
+        var icon = btn.querySelector('i');
+        var span = btn.querySelector('span');
+        if (theme === 'dark') {
+            icon.className = 'fa-solid fa-sun';
+            if (span) span.textContent = 'Светлая тема';
+        } else {
+            icon.className = 'fa-solid fa-moon';
+            if (span) span.textContent = 'Тёмная тема';
+        }
+    }
+
+    /**
+     * Инициализирует тему из localStorage
+     */
+    function initTheme() {
+        var saved = localStorage.getItem(THEME_KEY);
+        var theme = saved || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        updateThemeButton(theme);
+    }
+
+    /* ===== ОСНОВНАЯ ФУНКЦИЯ ЗАПУСКА ПРОВЕРКИ ===== */
+
+    /**
+     * Запускает процесс проверки сайта:
+     * 1. Валидирует URL
+     * 2. Загружает HTML через прокси
+     * 3. Анализирует структуру
+     * 4. Формирует и отображает отчёт
+     * 5. Сохраняет в историю
+     */
+    function startCheck() {
+        var input = document.getElementById('url-input');
+        var errorEl = document.getElementById('input-error');
+        var errorText = document.getElementById('input-error-text');
+        var loadingSection = document.getElementById('loading-section');
+        var resultsSection = document.getElementById('results-section');
+        var btnCheck = document.getElementById('btn-check');
+
+        /* Скрываем предыдущую ошибку */
+        input.classList.remove('error');
+        errorEl.classList.remove('visible');
+
+        /* Скрываем предыдущие результаты */
+        resultsSection.classList.remove('visible');
+        setTimeout(function() {
+            resultsSection.style.display = 'none';
+        }, 500);
+
+        /* Валидация URL */
+        var validation = validateUrl(input.value);
+        if (!validation.valid) {
+            input.classList.add('error');
+            errorText.textContent = validation.error;
+            errorEl.classList.add('visible');
+            input.focus();
+            return;
+        }
+
+        var url = validation.url;
+        input.value = url; /* Обновляем поле с протоколом */
+
+        /* Блокируем кнопку, показываем загрузку */
+        btnCheck.disabled = true;
+        loadingSection.classList.add('active');
+        document.getElementById('loading-text').textContent = 'Анализируем сайт...';
+        document.getElementById('loading-sub').textContent = 'Подключение к прокси-серверу...';
+
+        /* Прокручиваем к секции загрузки */
+        loadingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        /* Загрузка через прокси */
+        fetchViaProxy(url)
+            .then(function(result) {
+                document.getElementById('loading-text').textContent = 'Обработка результатов...';
+                document.getElementById('loading-sub').textContent = 'Получено ' + (result.html.length / 1024).toFixed(1) + ' КБ через ' + result.proxyName;
+
+                /* Парсинг HTML */
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(result.html, 'text/html');
+
+                /* Анализ структуры */
+                var mainSection = findMainSection(doc, result.html, url);
+                var subsectionResults = checkSubsections(doc, result.html, url);
+                var visuallyImpaired = findVisuallyImpairedVersion(doc, result.html, url);
+
+                /* Генерация отчёта */
+                var report = buildReport(url, mainSection, subsectionResults, visuallyImpaired);
+
+                /* Небольшая задержка для наглядности */
+                return new Promise(function(resolve) {
+                    setTimeout(function() { resolve(report); }, 400);
+                });
+            })
+            .then(function(report) {
+                /* Скрываем загрузку */
+                loadingSection.classList.remove('active');
+
+                /* Отображаем результаты */
+                renderResults(report);
+
+                /* Сохраняем в историю */
+                saveToHistory(report);
+                renderHistory('all');
+
+                /* Уведомление */
+                if (report.overallStatus === 'compliant') {
+                    showToast('Сайт полностью соответствует требованиям', 'success');
+                } else if (report.overallStatus === 'partial') {
+                    showToast('Сайт частично соответствует требованиям', 'warning');
+                } else {
+                    showToast('Сайт не соответствует требованиям', 'error');
+                }
+            })
+            .catch(function(err) {
+                /* Скрываем загрузку */
+                loadingSection.classList.remove('active');
+                showToast(err.message, 'error');
+            })
+            .finally(function() {
+                /* Разблокируем кнопку */
+                btnCheck.disabled = false;
+            });
+    }
+
+    /* ===== ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ ===== */
+
+    /**
+     * Привязка обработчиков событий и первичная отрисовка
+     */
+    function init() {
+        /* Инициализация темы */
+        initTheme();
+
+        /* Кнопка проверки */
+        document.getElementById('btn-check').addEventListener('click', startCheck);
+
+        /* Enter в поле ввода */
+        document.getElementById('url-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                startCheck();
+            }
+        });
+
+        /* Убираем ошибку при вводе */
+        document.getElementById('url-input').addEventListener('input', function() {
+            this.classList.remove('error');
+            document.getElementById('input-error').classList.remove('visible');
+        });
+
+        /* Кнопка темы */
+        document.getElementById('btn-theme').addEventListener('click', toggleTheme);
+
+        /* Кнопка очистки истории */
+        document.getElementById('btn-clear').addEventListener('click', clearHistory);
+
+        /* Рендер фильтров и истории */
+        renderHistoryFilters();
+        renderHistory('all');
+    }
+
+    /* Запуск после загрузки DOM */
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+    </script>
+</body>
+</html>
